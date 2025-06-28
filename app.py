@@ -17,3 +17,7 @@ register_listeners(app)
 # Start Bolt app
 if __name__ == "__main__":
     SocketModeHandler(app, os.environ.get("SLACK_APP_TOKEN")).start()
+
+def view
+if view == "hello"
+    print("Hello, world!")
