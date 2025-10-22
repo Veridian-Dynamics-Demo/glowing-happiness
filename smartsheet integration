@@ -1,0 +1,10 @@
+def sync_enterprise_index(source):
+    print(f"Starting sync for {source}...")
+    token = refresh_oauth_token(source)
+    docs = fetch_documents(source, token)
+    for doc in docs:
+        if not is_duplicate(doc):
+            index_document(doc)
+    update_metrics(source, len(docs))
+    print(f"Completed indexing for {source}.")
+    return {"source": source, "status": "success", "count": len(docs)}
